@@ -1099,6 +1099,63 @@ html, body {
     }
 
 }
+
+/* TEMPORADAS EM LISTA EXPANSÍVEL */
+
+.season-accordion{
+    grid-column:1/-1;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    width:100%;
+}
+
+.season-accordion-item{
+    width:100%;
+    background:#111923;
+    border:1px solid #344254;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.season-accordion-button{
+    width:100%;
+    min-height:48px;
+    padding:12px 15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#172230;
+    color:#FFC107;
+    border:0;
+    font-size:13px;
+    font-weight:700;
+    text-align:left;
+    cursor:pointer;
+}
+
+.season-accordion-button::after{
+    content:"＋";
+    font-size:18px;
+}
+
+.season-accordion-button.active::after{
+    content:"−";
+}
+
+.season-accordion-body{
+    display:none;
+    grid-template-columns:repeat(auto-fill,minmax(100px,1fr));
+    gap:10px;
+    padding:12px;
+    background:#080b10;
+}
+
+.season-accordion-body .channel-card{
+    width:100%;
+    min-width:0;
+}
+
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@clappr/player@0.14.7/dist/clappr.min.js"></script>
@@ -1392,6 +1449,9 @@ const CHANNELS = [
 {name:"Pânico (1996)",dataLancamento:"31/01/1997",category:"filmes",group:"Filmes",logo:"https://image.tmdb.org/t/p/w500/cJj2gYzkPFSqYGGOhfLgeANlXkB.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/qvmsma8pyvdk5v4",type:"embed"},
 {name:"Se Não Fosse Você (2025)",dataLancamento:"23/10/2025",category:"filmes",group:"Filmes",logo:"https://image.tmdb.org/t/p/w500/7n4tE1SFIeyWiO9o5Q2DTvHA95t.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/15uba46h70any2t",type:"embed"},
 {name:"Pantera Negra (2018)",dataLancamento:"15/02/2018",category:"filmes",group:"Filmes",logo:"https://image.tmdb.org/t/p/w500/ubXNpxL2ASSzY0f8Hxv08pOsV2L.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/jtkxguxbodt5kpq",type:"embed"},
+{name:"30 Dias de Noite 2: Dias Sombrios (2010)",dataLancamento:"05/10/2010",category:"filmes",group:"Filmes",logo:"https://image.tmdb.org/t/p/w500/b3B9y2KRlBCveMKuQERbajuJzRK.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/p177b7yhjur1y6w",type:"embed"},
+{name:"30 Dias de Noite (2007)",dataLancamento:"19/10/2007",category:"filmes",group:"Filmes",logo:"https://image.tmdb.org/t/p/w500/tbG7VEn5dZZQAjSNCPMAHzpf4GQ.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/485pj7zkfxrzq1t",type:"embed"},
+{name:"Consequência (2026)",dataLancamento:"09/04/2026",category:"filmes",group:"Filmes",logo:"https://image.tmdb.org/t/p/w500/dTQZwcItQNEeSjpk3BYKYg27v9t.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/nb5l2l6ndlnasd0",type:"embed"},
 
 {name:"",dataLancamento:"",category:"filmes",group:"Filmes",logo:"",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
 
@@ -1437,36 +1497,41 @@ const CHANNELS = [
 {name:"Desaparecida (2026)",dataLancamento:"09/09/2026",episodeTitle:"Desaparecida S01EP05",series:"Desaparecida (2026)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/hWLzO9fUFOaePehHYnCm4y0YnQA.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/vt/qfb9sthaerqs",type:"embed"},
 {name:"Desaparecida (2026)",dataLancamento:"09/09/2026",episodeTitle:"Desaparecida S01EP06",series:"Desaparecida (2026)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/hWLzO9fUFOaePehHYnCm4y0YnQA.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/vt/734ddtafm969",type:"embed"},
 
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S01EP01",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S01EP02",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S01EP03",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S01EP04",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S01EP05",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S01EP06",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S01EP07",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S01EP08",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S01EP09",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S01EP10",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S02EP01",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S02EP02",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S02EP03",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S02EP04",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S02EP05",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S02EP06",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S02EP07",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S02EP08",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S02EP09",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S02EP10",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S03EP01",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/j0evuv9r2fq0kyn",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S03EP02",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/ulvq36ypcfpciin",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S03EP03",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/qzdj088onsxkwjr",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S03EP04",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/u28gen1gm0q1gn0",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S03EP05",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/1h01sg68voqjo19",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S03EP06",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/by2w3zlxx9n6oqc",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S03EP07",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/emlwjw0bzmxv1mo",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S03EP08",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/l0fzgnpzic5bgnz",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S03EP09",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/bg2w7jrw3zo1rmn",type:"embed"},
-{name:"Invasão (2021)",dataLancamento:"21/10/21",episodeTitle:"Invasão S03EP10",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/31997x3xrqbx799",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S01EP01",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S01EP02",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S01EP03",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S01EP04",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S01EP05",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S01EP06",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S01EP07",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S01EP08",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S01EP09",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S01EP10",series:"Invasão (2021)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S02EP01",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S02EP02",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S02EP03",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S02EP04",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S02EP05",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S02EP06",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S02EP07",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S02EP08",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S02EP09",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S02EP10",series:"Invasão (2021)",season:2,category:"series",group:"Temporada 2",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S03EP01",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/j0evuv9r2fq0kyn",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S03EP02",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/ulvq36ypcfpciin",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S03EP03",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/qzdj088onsxkwjr",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S03EP04",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/u28gen1gm0q1gn0",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S03EP05",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/1h01sg68voqjo19",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S03EP06",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/by2w3zlxx9n6oqc",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S03EP07",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/emlwjw0bzmxv1mo",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S03EP08",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/l0fzgnpzic5bgnz",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S03EP09",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/bg2w7jrw3zo1rmn",type:"embed"},
+{name:"Invasão (2021)",dataLancamento:"21/10/2021",episodeTitle:"Invasão S03EP10",series:"Invasão (2021)",season:3,category:"series",group:"Temporada 3",logo:"https://image.tmdb.org/t/p/w500/wDR8diLNJdlH5d4KzNnZXur9A6.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/31997x3xrqbx799",type:"embed"},
+
+{name:"O Reino do Lobo-Branco (2019)",dataLancamento:"25/08/2019",episodeTitle:"O Reino do Lobo-Branco S01EP01",series:"O Reino do Lobo-Branco (2019)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/195lUgtW73NZTWKoSOXgXhjoXXz.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/i24f087nr1slvq7",type:"embed"},
+{name:"O Reino do Lobo-Branco (2019)",dataLancamento:"25/08/2019",episodeTitle:"O Reino do Lobo-Branco S01EP02",series:"O Reino do Lobo-Branco (2019)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/195lUgtW73NZTWKoSOXgXhjoXXz.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/7dqrd3m32pj1hzi",type:"embed"},
+{name:"O Reino do Lobo-Branco (2019)",dataLancamento:"25/08/2019",episodeTitle:"O Reino do Lobo-Branco S01EP03",series:"O Reino do Lobo-Branco (2019)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/195lUgtW73NZTWKoSOXgXhjoXXz.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/md/cmzfpwyanaso78a",type:"embed"},
+
 
 {name:"Spider-Noir (2026)",dataLancamento:"25/05/2026",episodeTitle:"Spider-Noir S01EP01",series:"Spider-Noir (2026)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/rfrzXSaiuvRMLo8PRQds0TfFrZC.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/vt/3w7998eqxkig",type:"embed"},
 {name:"Spider-Noir (2026)",dataLancamento:"25/05/2026",episodeTitle:"Spider-Noir S01EP02",series:"Spider-Noir (2026)",season:1,category:"series",group:"Temporada 1",logo:"https://image.tmdb.org/t/p/w500/rfrzXSaiuvRMLo8PRQds0TfFrZC.jpg",url:"https://vt.jctvstreaming-vip.workers.dev/vt/2neumklfix5k",type:"embed"},
@@ -2373,108 +2438,214 @@ getSeriesGroups().length+" séries cadastradas.",
 // LISTA DE CONTEÚDOS — CARDS NO LADO DIREITO
 // =====================================================
 
+
 function renderChannels(list){
 
 channelsDiv.innerHTML="";
 
 if(["series","animes","desenhos","doramas","novelas","tokusatsu"].includes(currentCategory)&&currentSeriesName){
 
-const backButton=document.createElement("button");
+    const backButton=document.createElement("button");
 
-backButton.className="series-back";
-backButton.textContent="← VOLTAR PARA SÉRIES";
+    backButton.className="series-back";
+    backButton.textContent="← VOLTAR PARA SÉRIES";
+    backButton.onclick=backToSeries;
 
-backButton.onclick=backToSeries;
-
-channelsDiv.appendChild(backButton);
+    channelsDiv.appendChild(backButton);
 
 }
 
 if(!list.length){
 
-const empty=document.createElement("p");
+    const empty=document.createElement("p");
 
-empty.style.color="#8995a6";
-empty.style.fontSize="12px";
-empty.textContent="Nenhum conteúdo cadastrado nesta categoria.";
+    empty.style.color="#8995a6";
+    empty.style.fontSize="12px";
+    empty.textContent="Nenhum conteúdo cadastrado nesta categoria.";
 
-channelsDiv.appendChild(empty);
+    channelsDiv.appendChild(empty);
 
-return;
+    return;
 
 }
+
+// SEPARAR EPISÓDIOS POR TEMPORADA
+if(["series","animes","desenhos","doramas","novelas","tokusatsu"].includes(currentCategory) && currentSeriesName){
+
+    const temporadas=new Map();
+
+    list.forEach(ch=>{
+
+        const numero=Number(ch.season)||0;
+        const nome=numero ? "Temporada "+numero : (ch.group||"Sem temporada");
+
+        if(!temporadas.has(nome)){
+            temporadas.set(nome,[]);
+        }
+
+        temporadas.get(nome).push(ch);
+
+    });
+
+    const accordion=document.createElement("div");
+    accordion.className="season-accordion";
+
+    const temporadasOrdenadas=Array.from(temporadas.entries()).sort((a,b)=>{
+
+        const numA=Number((a[0].match(/\d+/)||[])[0])||9999;
+        const numB=Number((b[0].match(/\d+/)||[])[0])||9999;
+
+        return numA-numB;
+
+    });
+
+    temporadasOrdenadas.forEach(([nome,episodios])=>{
+
+        const item=document.createElement("div");
+        item.className="season-accordion-item";
+
+        const botao=document.createElement("button");
+        botao.className="season-accordion-button";
+        botao.textContent=nome+" ("+episodios.length+" episódios)";
+
+        const corpo=document.createElement("div");
+        corpo.className="season-accordion-body";
+        corpo.style.display="none";
+
+        botao.onclick=()=>{
+
+            const aberto=corpo.style.display==="grid";
+
+            corpo.style.display=aberto?"none":"grid";
+            botao.classList.toggle("active",!aberto);
+
+        };
+
+        episodios.forEach(ch=>{
+
+            const index=entries.indexOf(ch);
+
+            const card=document.createElement("div");
+
+            card.className="channel-card"+(index===currentIndex?" active":"");
+
+            const img=document.createElement("img");
+
+            if(ch.logo){
+
+                img.src=ch.logo;
+                img.alt="";
+
+                img.onerror=()=>{
+                    img.style.display="none";
+                };
+
+            }else{
+
+                img.style.display="none";
+
+            }
+
+            const info=document.createElement("div");
+
+            const name=document.createElement("div");
+            name.className="channel-name";
+
+            const titulo=ch.episodeTitle||ch.name||"Sem título";
+            const episodio=titulo.match(/S\d{2}EP\d{2}/i);
+
+            name.textContent=episodio
+                ? titulo.replace(episodio[0],"").trim().slice(0,10).trim()+"... "+episodio[0]
+                : titulo.length>13
+                    ? titulo.slice(0,10).trim()+"..."
+                    : titulo;
+
+            const category=document.createElement("div");
+            category.className="channel-category";
+
+            category.textContent="";
+
+            info.append(name,category);
+            card.append(img,info);
+
+            card.onclick=()=>loadChannel(index);
+
+            corpo.appendChild(card);
+
+        });
+
+        item.append(botao,corpo);
+        accordion.appendChild(item);
+
+    });
+
+    channelsDiv.appendChild(accordion);
+
+    return;
+
+}
+
+// EXIBIÇÃO NORMAL DAS OUTRAS CATEGORIAS
 
 list.forEach(ch=>{
 
-const index=entries.indexOf(ch);
+    const index=entries.indexOf(ch);
 
-const card=document.createElement("div");
+    const card=document.createElement("div");
 
-card.className="channel-card"+(index===currentIndex?" active":"");
+    card.className="channel-card"+(index===currentIndex?" active":"");
 
-const img=document.createElement("img");
+    const img=document.createElement("img");
 
-if(ch.logo){
+    if(ch.logo){
 
-img.src=ch.logo;
-img.alt="";
+        img.src=ch.logo;
+        img.alt="";
 
-img.onerror=()=>{
+        img.onerror=()=>{
+            img.style.display="none";
+        };
 
-img.style.display="none";
+    }else{
 
-};
+        img.style.display="none";
 
-}else{
+    }
 
-img.style.display="none";
+    const info=document.createElement("div");
 
-}
+    const name=document.createElement("div");
+    name.className="channel-name";
 
-const info=document.createElement("div");
+    const titulo=ch.episodeTitle||ch.name||"Sem título";
+    const episodio=titulo.match(/S\d{2}EP\d{2}/i);
 
-const name=document.createElement("div");
+    name.textContent=episodio
+        ? titulo.replace(episodio[0],"").trim().slice(0,10).trim()+"... "+episodio[0]
+        : titulo.length>13
+            ? titulo.slice(0,10).trim()+"..."
+            : titulo;
 
-name.className="channel-name";
+    const category=document.createElement("div");
+    category.className="channel-category";
 
-const titulo=ch.episodeTitle||ch.name||"Sem título";
-const episodio=titulo.match(/S\d{2}EP\d{2}/i);
+    if(currentCategory==="tv"||currentCategory==="filmes"){
+        category.textContent="";
+    }else{
+        category.textContent=ch.group||categoryName(ch.category);
+    }
 
-name.textContent=episodio
-    ? titulo.replace(episodio[0],"").trim().slice(0,10).trim()+"... "+episodio[0]
-    : titulo.length>13
-        ? titulo.slice(0,10).trim()+"..."
-        : titulo;
+    info.append(name,category);
+    card.append(img,info);
 
-const category=document.createElement("div");
+    card.onclick=()=>loadChannel(index);
 
-category.className="channel-category";
-
-if(currentCategory==="series"&&ch.season){
-
-    category.textContent="Temporada "+ch.season;
-
-}else if(currentCategory==="tv"||currentCategory==="filmes"){
-
-    category.textContent="";
-
-}else{
-
-    category.textContent=ch.group||categoryName(ch.category);
-
-}
-
-info.append(name,category);
-
-card.append(img,info);
-
-card.onclick=()=>loadChannel(index);
-
-channelsDiv.appendChild(card);
+    channelsDiv.appendChild(card);
 
 });
 
 }
+
 
 // =====================================================
 // PLAYER CLAPPR — HLS E MP4
